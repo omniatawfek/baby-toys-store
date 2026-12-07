@@ -5,6 +5,8 @@ export type Product = {
   price: number;
   oldPrice?: number;
   rating: number;
+  reviewCount: number;
+  description: string;
   category: string;
   isOnSale: boolean;
 };

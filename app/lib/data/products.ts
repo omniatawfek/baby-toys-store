@@ -8,6 +8,9 @@ export const products: Product[] = [
     price: 35,
     oldPrice: 45,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Educational Toys",
     isOnSale: true,
   },
@@ -17,6 +20,9 @@ export const products: Product[] = [
     image: "/product2.png",
     price: 25,
     rating: 4,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Educational Toys",
     isOnSale: false,
   },
@@ -27,6 +33,9 @@ export const products: Product[] = [
     price: 50,
     oldPrice: 60,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Playsets",
     isOnSale: true,
   },
@@ -36,6 +45,9 @@ export const products: Product[] = [
     image: "/product4.png",
     price: 20,
     rating: 4,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Stuffed Toys",
     isOnSale: false,
   },
@@ -45,6 +57,9 @@ export const products: Product[] = [
     image: "/product5.png",
     price: 40,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Control Toys",
     isOnSale: false,
   },
@@ -55,6 +70,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },
@@ -65,6 +83,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },
@@ -75,6 +96,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },
@@ -85,6 +109,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },
@@ -95,6 +122,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },
@@ -105,6 +135,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },
@@ -115,6 +148,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },
@@ -125,6 +161,9 @@ export const products: Product[] = [
     price: 30,
     oldPrice: 38,
     rating: 5,
+    reviewCount: 14,
+    description:
+      "This colorful shape-sorting toy helps children learn shapes, colors, and develop problem-solving skills through play.",
     category: "Eco-Friendly Toys",
     isOnSale: true,
   },

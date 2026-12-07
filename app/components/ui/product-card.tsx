@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Product } from "../../types/product";
+import Link from "next/link";
 
 type ProductCardProps = {
   product: Product;
@@ -21,17 +22,22 @@ export default function ProductCard({ product, viewMode }: ProductCardProps) {
             : "aspect-square w-full"
         }`}
       >
-        <Image
-          src="/product.png"
-          alt={product.name}
-          fill
-          sizes={
-            isList
-              ? "160px"
-              : "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-          }
-          className="object-contain p-3 transition-transform duration-300 "
-        />
+        <Link
+          href={`/products/${product.id}`}
+          className="absolute inset-0 z-10"
+        >
+          <Image
+            src="/product.png"
+            alt={product.name}
+            fill
+            sizes={
+              isList
+                ? "160px"
+                : "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
+            }
+            className="object-contain p-3 transition-transform duration-300 "
+          />
+        </Link>
 
         {product.isOnSale && (
           <span className="absolute left-4 top-4 rounded-full bg-red-500 px-3 py-1 text-xs font-semibold text-white">
@@ -45,7 +51,12 @@ export default function ProductCard({ product, viewMode }: ProductCardProps) {
         className={`min-w-0 space-y-2 px-4 py-3 ${isList ? "flex-1" : "w-full"}`}
       >
         <h3 className="line-clamp-2 font-semibold text-gray-800">
-          {product.name}
+          <Link
+            href={`/products/${product.id}`}
+            className="hover:text-primary transition-colors"
+          >
+            {product.name}
+          </Link>
         </h3>
 
         {/* Rating */}
