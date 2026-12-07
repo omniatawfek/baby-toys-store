@@ -56,6 +56,7 @@ export default function ProductsSidebar({
       </section>
 
       <PriceFilter
+        key={`${minPrice}-${maxPrice}`}
         minPrice={minPrice}
         maxPrice={maxPrice}
         onPriceChange={onPriceChange}

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import ProductsContent from "../components/shop/products-content";
 
@@ -53,7 +54,11 @@ export default async function ProductsPage({
         </p>
       </div>
 
-      <ProductsContent key={category ?? "all"} category={category} />
+      <Suspense
+        fallback={<p className="py-10 text-center">Loading products...</p>}
+      >
+        <ProductsContent key={category ?? "all"} category={category} />
+      </Suspense>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-
+import { useState } from "react";
 import { Range } from "react-range";
 
 type PriceFilterProps = {
@@ -17,16 +17,20 @@ export default function PriceFilter({
   maxPrice,
   onPriceChange,
 }: PriceFilterProps) {
+  const [values, setValues] = useState([minPrice, maxPrice]);
   return (
     <section className="space-y-5">
       <h2 className="text-lg font-bold">Filter by Price</h2>
 
       <Range
+        values={values}
         step={STEP}
         min={MIN}
         max={MAX}
-        values={[minPrice, maxPrice]}
-        onChange={(values) => onPriceChange(values[0], values[1])}
+        onChange={setValues}
+        onFinalChange={(values) => {
+          onPriceChange(values[0], values[1]);
+        }}
         renderTrack={({ props, children }) => (
           <div
             {...props}

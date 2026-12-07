@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
 
 import ProductsSidebar from "./products-sidebar";
@@ -21,13 +22,40 @@ const MAX_PRICE = 100;
 const PRODUCTS_PER_PAGE = 6;
 
 export default function ProductsContent({ category }: ProductsContentProps) {
-  const [priceRange, setPriceRange] = useState({
-    min: MIN_PRICE,
-    max: MAX_PRICE,
-  });
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [sortBy, setSortBy] = useState<SortOption>("default");
+  const sortParam = searchParams.get("sort");
+  const pageParam = Number(searchParams.get("page"));
+  const minPriceParam = searchParams.get("minPrice");
+  const maxPriceParam = searchParams.get("maxPrice");
+  const sortBy: SortOption =
+    sortParam === "low-high" ||
+    sortParam === "high-low" ||
+    sortParam === "rating"
+      ? sortParam
+      : "default";
+
+  const currentPage =
+    Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
+
+  const minPrice = minPriceParam === null ? MIN_PRICE : Number(minPriceParam);
+
+  const maxPrice = maxPriceParam === null ? MAX_PRICE : Number(maxPriceParam);
+
+  const validMinPrice =
+    Number.isFinite(minPrice) && minPrice >= MIN_PRICE && minPrice <= MAX_PRICE
+      ? minPrice
+      : MIN_PRICE;
+
+  const validMaxPrice =
+    Number.isFinite(maxPrice) &&
+    maxPrice >= validMinPrice &&
+    maxPrice <= MAX_PRICE
+      ? maxPrice
+      : MAX_PRICE;
+
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
@@ -35,7 +63,7 @@ export default function ProductsContent({ category }: ProductsContentProps) {
     const matchesCategory = !category || product.category === category;
 
     const matchesPrice =
-      product.price >= priceRange.min && product.price <= priceRange.max;
+      product.price >= validMinPrice && product.price <= validMaxPrice;
 
     return matchesCategory && matchesPrice;
   });
@@ -62,15 +90,62 @@ export default function ProductsContent({ category }: ProductsContentProps) {
   );
 
   const handlePriceChange = (min: number, max: number) => {
-    setPriceRange({ min, max });
-    setCurrentPage(1);
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (min === MIN_PRICE) {
+      params.delete("minPrice");
+    } else {
+      params.set("minPrice", String(min));
+    }
+
+    if (max === MAX_PRICE) {
+      params.delete("maxPrice");
+    } else {
+      params.set("maxPrice", String(max));
+    }
+
+    // Reset pagination when price changes
+    params.delete("page");
+
+    const queryString = params.toString();
+
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
   };
 
   const handleSortChange = (value: SortOption) => {
-    setSortBy(value);
-    setCurrentPage(1);
-  };
+    const params = new URLSearchParams(searchParams.toString());
 
+    if (value === "default") {
+      params.delete("sort");
+    } else {
+      params.set("sort", value);
+    }
+
+    // Reset pagination when sorting changes
+    params.delete("page");
+    const queryString = params.toString();
+
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
+  };
+  const handlePageChange = (page: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (page === 1) {
+      params.delete("page");
+    } else {
+      params.set("page", String(page));
+    }
+
+    const queryString = params.toString();
+
+    router.push(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
+  };
   const closeFilter = () => setIsFilterOpen(false);
 
   return (
@@ -78,8 +153,8 @@ export default function ProductsContent({ category }: ProductsContentProps) {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block">
         <ProductsSidebar
-          minPrice={priceRange.min}
-          maxPrice={priceRange.max}
+          minPrice={validMinPrice}
+          maxPrice={validMaxPrice}
           onPriceChange={handlePriceChange}
         />
       </aside>
@@ -112,7 +187,7 @@ export default function ProductsContent({ category }: ProductsContentProps) {
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
-              onPageChange={setCurrentPage}
+              onPageChange={handlePageChange}
             />
           </>
         ) : (
@@ -152,8 +227,8 @@ export default function ProductsContent({ category }: ProductsContentProps) {
             </div>
 
             <ProductsSidebar
-              minPrice={priceRange.min}
-              maxPrice={priceRange.max}
+              minPrice={minPrice}
+              maxPrice={maxPrice}
               onPriceChange={handlePriceChange}
               onCategorySelect={closeFilter}
             />
