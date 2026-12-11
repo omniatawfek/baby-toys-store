@@ -84,7 +84,8 @@ export default function ProductActions({ product }: ProductActionsProps) {
         <button
           type="button"
           onClick={handleAddToCart}
-          className="rounded-md bg-primary px-8 py-3 font-semibold text-white transition hover:opacity-90"
+          disabled={added}
+          className="rounded-md bg-primary px-8 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-default disabled:opacity-70"
         >
           {added ? "Added to Cart!" : "Add to Cart"}
         </button>

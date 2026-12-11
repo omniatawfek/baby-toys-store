@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useReducer, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useReducer,
+  useEffect,
+  type ReactNode,
+  useState,
+} from "react";
 
 import type { Product } from "../types/product";
 
@@ -15,7 +22,9 @@ type CartState = {
 type CartAction =
   | { type: "ADD_TO_CART"; payload: CartItem }
   | { type: "REMOVE_FROM_CART"; payload: number }
-  | { type: "UPDATE_QUANTITY"; payload: { id: number; quantity: number } };
+  | { type: "UPDATE_QUANTITY"; payload: { id: number; quantity: number } }
+  | { type: "LOAD_CART"; payload: CartItem[] }
+  | { type: "CLEAR_CART" };
 
 const initialState: CartState = {
   items: [],
@@ -61,6 +70,18 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         ),
       };
 
+    case "LOAD_CART":
+      return {
+        ...state,
+        items: action.payload,
+      };
+
+    case "CLEAR_CART":
+      return {
+        ...state,
+        items: [],
+      };
+
     default:
       return state;
   }
@@ -72,6 +93,7 @@ type CartContextType = {
   removeFromCart: (id: number) => void;
   updateQuantity: (id: number, quantity: number) => void;
   cartCount: number;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -79,6 +101,30 @@ const CartContext = createContext<CartContextType | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, initialState);
 
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedCart = localStorage.getItem("cart");
+
+      if (savedCart) {
+        dispatch({
+          type: "LOAD_CART",
+          payload: JSON.parse(savedCart),
+        });
+      }
+    } catch {
+      localStorage.removeItem("cart");
+    } finally {
+      setIsInitialized(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isInitialized) return;
+
+    localStorage.setItem("cart", JSON.stringify(state.items));
+  }, [state.items, isInitialized]);
   const addToCart = (product: Product, quantity: number) => {
     dispatch({
       type: "ADD_TO_CART",
@@ -88,6 +134,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const removeFromCart = (id: number) => {
     dispatch({ type: "REMOVE_FROM_CART", payload: id });
+  };
+
+  const clearCart = () => {
+    dispatch({ type: "CLEAR_CART" });
   };
 
   const updateQuantity = (id: number, quantity: number) => {
@@ -110,6 +160,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         removeFromCart,
         updateQuantity,
         cartCount,
+        clearCart,
       }}
     >
       {children}

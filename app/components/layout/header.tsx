@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, Search, ShoppingCart } from "lucide-react";
-
+import { useCart } from "../../context/cart-context";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/products" },
@@ -15,7 +15,7 @@ const navLinks = [
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  const { cartCount } = useCart();
   return (
     <header className="relative z-20 w-full border-b border-gray-100 bg-white">
       <div className="mx-auto flex max-w-360 flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:flex-nowrap lg:px-8 lg:py-6">
@@ -62,22 +62,35 @@ export default function Header() {
         <div className="hidden shrink-0 items-center gap-5 lg:flex">
           <Link
             href="/cart"
-            aria-label="Shopping cart"
-            className="text-gray-800 transition-colors hover:text-primary"
+            aria-label={`Shopping cart with ${cartCount} items`}
+            className="relative text-gray-800 transition-colors hover:text-primary"
           >
             <ShoppingCart size={23} />
+
+            {cartCount > 0 && (
+              <span className="absolute -right-3 -top-3 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-white">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
           </Link>
 
           <SearchBox />
         </div>
 
         {/* Mobile cart */}
+
         <Link
           href="/cart"
-          aria-label="Shopping cart"
-          className="flex h-10 w-10 items-center justify-center text-gray-800 hover:text-primary lg:hidden"
+          aria-label={`Shopping cart with ${cartCount} items`}
+          className="relative flex h-10 w-10 items-center justify-center text-gray-800 hover:text-primary lg:hidden"
         >
           <ShoppingCart size={23} />
+
+          {cartCount > 0 && (
+            <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-white">
+              {cartCount > 99 ? "99+" : cartCount}
+            </span>
+          )}
         </Link>
 
         {/* Mobile search */}
